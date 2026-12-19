@@ -1,0 +1,136 @@
+.rank-card {
+  margin: 0;
+  padding: 10px 12px;
+  border-bottom: 1px solid #1e3a54;
+  flex: 0 0 auto;
+}
+.rank-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rank-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+.rank-name {
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.rank-rating {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.rank-bar {
+  height: 8px;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.rank-bar-fill {
+  width: 0;
+  height: 100%;
+  background: #22b0db;
+  transition: width 0.4s ease;
+}
+.rank-next {
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.session-card {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 6px;
+  border-bottom: 1px solid #1e3a54;
+  flex: 0 0 auto;
+}
+.session-stat {
+  flex: 1;
+  text-align: center;
+}
+.session-num {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.session-label {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.puzzle-theme {
+  margin: 10px 12px 0;
+  font-size: 11px;
+  opacity: 0.8;
+  text-align: center;
+}
+/* .rail-actions .rail-action-btn.puzzle-next-btn {
+  background: #3a9a3a;
+  border-color: #3a9a3a;
+}
+.rail-actions .rail-action-btn.puzzle-next-btn:hover {
+  background: #4cb84c;
+} */
+@media (max-width: 799px) {
+  .rank-card { padding: 6px 10px; }
+  .rank-icon { font-size: 26px; }
+  .session-card { padding: 4px; }
+}
+
+/* Match the Play vs Computer panel: flat sections, plain header strip, buttons at the bottom. */
+.puzzle-rail .rail-status {
+  /* Always leave room for two lines so the panel does not jump when the text wraps. */
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.puzzle-rail .puzzle-info {
+  padding: 8px 12px;
+  border-bottom: 1px solid #1e3a54;
+  flex: 0 0 auto;
+}
+.puzzle-rail .puzzle-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.puzzle-rail .rail-actions {
+  margin-top: auto;
+}
+
+/* Figtree bold for headings and buttons in the puzzle side panel. Capitalisation is left as written. */
+.puzzle-rail,
+.puzzle-rail button {
+  font-family: Figtree, sans-serif;
+}
+.puzzle-rail .puzzle-title,
+.puzzle-rail .rank-name,
+.puzzle-rail .session-num,
+.puzzle-rail .rail-status-text,
+.puzzle-rail .rail-action-btn {
+  font-weight: 700;
+}
+
+.puzzle-rail .rank-icon {
+  display: inline-flex;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+.puzzle-rail .rank-icon img {
+  width: 34px;
+  height: 34px;
+}

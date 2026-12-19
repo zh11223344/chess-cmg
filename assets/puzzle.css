@@ -1,0 +1,145 @@
+.puzzle-rail {
+  color: #ffffff;
+}
+.puzzle-rail .hidden,
+.puzzle-rail .rail-action-btn.hidden {
+  display: none;
+}
+.puzzle-info {
+  padding: 12px 14px 4px;
+}
+.puzzle-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.puzzle-date,
+.puzzle-meta {
+  margin-top: 2px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+.puzzle-streak {
+  margin: 10px 14px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+.puzzle-streak-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.puzzle-streak-count {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+.puzzle-streak-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.puzzle-week {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.puzzle-day {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+}
+.puzzle-day-dot {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 3px auto 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  line-height: 18px;
+  font-size: 12px;
+}
+.puzzle-day.solved .puzzle-day-dot {
+  background: #5bbf5b;
+  border-color: #5bbf5b;
+}
+.puzzle-day.viewing .puzzle-day-dot {
+  border-color: #ffffff;
+}
+.puzzle-best {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.puzzle-next {
+  margin: 0 14px 10px;
+  font-size: 13px;
+  text-align: center;
+}
+/* .rail-status.puzzle-correct {
+  background: #3a9a3a;
+} */
+/* .rail-status.puzzle-wrong {
+  background: #c0392b;
+} */
+/* Archive navigation (standalone game only). */
+.puzzle-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.puzzle-nav-btn,
+.puzzle-nav-today {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px;
+  border: 1px solid #9db3c5;
+  border-radius: 4px;
+  color: #ffffff;
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+.puzzle-nav-btn {
+  font-size: 20px;
+  line-height: 1;
+}
+.puzzle-nav-btn:hover:not(:disabled),
+.puzzle-nav-today:hover {
+  background: #224059;
+}
+.puzzle-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.puzzle-date-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid #9db3c5;
+  border-radius: 4px;
+  color: #ffffff;
+  background: transparent;
+  color-scheme: dark;
+}
+button.puzzle-day {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+button.puzzle-day:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+@media (max-width: 799px) {
+  .puzzle-info { padding-top: 6px; }
+  .puzzle-streak { margin: 6px 10px; padding: 6px 10px; }
+  .puzzle-streak-count { font-size: 22px; }
+}
