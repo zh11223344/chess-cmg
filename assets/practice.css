@@ -1,0 +1,302 @@
+/* ----- side panel ----- */
+.practice-rail {
+  --coach: #3f72b8;
+}
+
+.coach-card {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.coach-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--coach);
+  color: #fff;
+}
+
+.coach-head-avatar {
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.coach-head-avatar img {
+  width: 18px;
+  height: 18px;
+}
+
+.coach-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+}
+
+.coach-body {
+  background: #ffffff;
+  color: #20313f;
+  padding: 10px 10px 8px;
+}
+
+.coach-feedback {
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 700;
+  min-height: 36px;
+}
+
+.coach-feedback .tag {
+  display: inline-block;
+  font-weight: bold;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  margin: 0 6px 4px 0;
+  color: #fff;
+}
+
+.coach-hint-text {
+  font-size: 12.5px;
+  line-height: 1.3;
+  margin-top: 6px;
+  min-height: 0;
+  color: #1f6f3b;
+  font-weight: 700;
+}
+
+.coach-hint-text:empty {
+  display: none;
+}
+
+.coach-opening {
+  font-size: 12px;
+  line-height: 1.3;
+  margin-top: 6px;
+  color: #3d5368;
+}
+
+.coach-opening:empty {
+  display: none;
+}
+
+.coach-actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+/* Hint and Take back use the same look as the other modes' buttons (.rail-action-btn). */
+.coach-actions .coach-btn {
+  height: 35px;
+  padding: 0 10px;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  color: #ffffff;
+  background: transparent;
+  cursor: pointer;
+}
+.coach-actions .coach-btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.18);
+}
+.coach-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.coach-btn-hint {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.coach-btn-icon {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.practice-rail .moves {
+  overflow-y: auto;
+}
+
+.pm-row {
+  display: flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.pm-num {
+  width: 24px;
+  color: #8aa0b3;
+  font-weight: 400;
+  font-size: 11px;
+}
+
+.pm-ply {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pm-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  background: transparent;
+}
+
+.q-best,
+.q-great { --q: #2e9e55; }
+.q-good { --q: #7aa63c; }
+.q-inaccuracy { --q: #e0a800; }
+.q-mistake { --q: #e67e22; }
+.q-blunder { --q: #d33a3a; }
+
+.pm-dot[class*="q-"] { background: var(--q); }
+.coach-feedback .tag { background: var(--q, #5b7184); }
+
+/* ----- setup overlay ----- */
+.practice-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 30, 40, 0.55);
+}
+
+.practice-modal-card {
+  max-width: 460px;
+}
+
+.coach-picker {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.coach-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #ffffff;
+  border: 2px solid #dfe5ec;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: #3b4a5a;
+}
+
+.coach-pick:hover {
+  border-color: #9ccfe8;
+}
+
+.coach-pick.active {
+  border-color: #6cb8e0;
+  background: #eef7fd;
+}
+
+.coach-avatar {
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+.coach-avatar img {
+  width: 34px;
+  height: 34px;
+}
+
+.coach-pick-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.coach-pick-text small {
+  color: #6b7785;
+  font-size: 11.5px;
+}
+
+.coach-bubble {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  background: #f1f4f8;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3b4a5a;
+}
+
+.coach-bubble-avatar {
+  flex: 0 0 44px;
+  display: inline-flex;
+}
+
+.coach-head-avatar {
+  background: #ffffff;
+}
+
+.coach-head-avatar .coach-head-avatar-icon {
+  background: transparent !important;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coach-head-avatar .coach-head-avatar-icon img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Figtree bold for headings and buttons in the practice overlay and side panel.
+   Capitalisation is left exactly as written. */
+.practice-modal-card,
+.practice-modal-card button,
+.practice-rail,
+.practice-rail button {
+  font-family: Figtree, sans-serif;
+}
+.practice-modal-card h2,
+.practice-modal-card h3,
+.practice-modal-card .coach-pick-text strong,
+.practice-modal-card .ai-start-btn,
+.practice-rail .coach-title,
+.practice-rail .rail-status-text,
+.practice-rail .coach-btn {
+  font-weight: 700;
+}
+
+
+.coach-note + .coach-note {
+  margin-top: 4px;
+}

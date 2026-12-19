@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html>
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, height=device-height, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Chess</title>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/multiplayer.css" />
+    <link rel="stylesheet" href="assets/embed.css" />
+    <link rel="stylesheet" href="assets/practice.css" />
+    <script src="assets/config.js"></script>
+    <script src="assets/global.js"></script>
+    <script src="assets/sitelock.js"></script>
+  </head>
+  <body class="embed">
+    <div class="chess-main">
+      <div class="lobby-placeholder">
+        <div class="lobby-start">
+          <div class="lobby-start-card">
+            <h1>START A GAME</h1>
+            <div class="lobby-start-actions">
+              <button class="lobby-start-btn random-opponent" id="open-random-modal" type="button">RANDOM OPPONENT</button>
+              <button class="lobby-start-btn vs-computer" id="open-ai-modal" type="button">PLAY VS. COMPUTER</button>
+              <a class="lobby-start-btn play-with-friend" href="playfriend.html">PLAY A FRIEND</a>
+              <div class="lobby-divider" role="separator"></div>
+              <!-- Practice is hidden for now. Remove hidden and the inline style to bring it back. -->
+              <button class="lobby-start-btn practice-btn" id="open-practice-modal" type="button" hidden style="display: none;">PRACTICE</button>
+              <a class="lobby-start-btn practice-btn puzzles-btn" href="puzzles.html">PUZZLES</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chess-right-side">
+          <div class="player-active-block">
+            <p><span class="online_players">0</span> Players</p>
+            <p><span class="now_playing">0</span> Active games</p>
+          </div>
+        <div class="chess-right-side-bottom">
+          <div class="video-sidebar-container-header">
+            <h1>Chess Master <br>Tips &amp; Tricks</h1>
+          </div>
+          <div class="video-sidebar-items">
+            <div class="video-sidebar-item">
+              <a href="https://www.coolmathgames.com/chess-videos/start-the-game-strong-knights-and-bishops" target="_parent">
+                <img src="./assets/images/video-play-icons/start_the_game_strong_play.png">
+                  <h2>Start The Game Strong: Knights and Bishops</h2>
+              </a>
+            </div>
+            <div class="video-sidebar-item">
+              <a href="https://www.coolmathgames.com/chess-videos/why-you-should-castle" target="_parent">
+                <img src="./assets/images/video-play-icons/why_you_should_castle_play.png">
+                <h2>Why You Should Castle</h2>
+              </a>
+            </div>
+            <div class="video-sidebar-item make-hide">
+              <a href="https://www.coolmathgames.com/chess-videos/whos-winning-counting-points-to-get-ahead" target="_parent">
+                <img src="./assets/images/video-play-icons/who_is_winning_thumbnail.png">
+                <h2>Who's Winning: Counting Points To Get Ahead</h2>
+              </a>
+            </div>
+            <div class="video-sidebar-item">
+              <a href="https://www.coolmathgames.com/chess-videos/five-winning-attacks" target="_parent">
+                <img src="./assets/images/video-play-icons/five_winning_attacks_play.png">
+                <h2>Five Winning Attacks</h2>
+              </a>
+            </div>
+            <div class="video-sidebar-item make-hide">
+              <a href="https://www.coolmathgames.com/chess-videos/checkmate-victory-in-the-endgame" target="_parent">
+                <img src="./assets/images/video-play-icons/checkmate_thumbnail.png">
+                <h2>Checkmate: Victory in the Endgame</h2>
+              </a>
+            </div>
+          </div>
+           <div class="all-videos-link make-show">
+              <a href="https://www.coolmathgames.com/chess-videos" target="_parent">ALL CHESS VIDEOS</a>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="random-modal" class="random-modal chess-modal" style="display: none;">
+      <div class="random-modal-card chess-modal-inner">
+        <button class="random-modal-close" type="button" id="close-random-modal">×</button>
+        <h2>PLAY A RANDOM OPPONENT</h2>
+        <div class="random-modal-grid">
+          <div class="random-modal-section">
+            <h3>JOIN A GAME</h3>
+            <div class="random-table">
+              <div class="random-table-header">
+                <span>Level</span>
+                <span>Speed</span>
+                <span>Time</span>
+                <span>Color</span>
+              </div>
+              <div id="random-game-list" class="random-table-body">
+                <div class="random-empty">No open games yet.</div>
+              </div>
+            </div>
+            <div class="random-join-actions">
+              <button type="button" id="join-open-game" class="random-btn">JOIN GAME</button>
+              <div id="random-join-status" class="random-status"></div>
+            </div>
+          </div>
+          <div class="random-modal-divider">or</div>
+          <div class="random-modal-section">
+            <h3>CREATE A NEW GAME</h3>
+            <div class="inner-fields">
+              <div class="random-field">
+                <label for="random-minutes">Minutes per side: <span id="random-minutes-value">5</span></label>
+                <input id="random-minutes" type="range" min="1" max="30" value="5" />
+              </div>
+              <div class="random-field">
+                <label for="random-increment">Increment in seconds: <span id="random-increment-value">8</span></label>
+                <input id="random-increment" type="range" min="0" max="10" value="8" />
+              </div>
+              <div class="random-field">
+                <h4>Choose your level:</h4>
+                <div class="random-levels">
+                  <button type="button" class="random-level-btn active" data-level="beginner">
+                    <img src="./assets/images/b1t.png" width="35" height="35" alt="Beginner Icon" class="level-icon" />
+                    Beginner
+                  </button>
+                  <button type="button" class="random-level-btn" data-level="medium">
+                    <img src="./assets/images/b2t.png" width="35" height="35" alt="Medium Icon" class="level-icon" />
+                    Medium
+                  </button>
+                  <button type="button" class="random-level-btn" data-level="advanced">
+                    <img src="./assets/images/b3t.png" width="35" height="35" alt="Advanced Icon" class="level-icon" />
+                    Advanced
+                  </button>
+                </div>
+              </div>
+              <div class="random-field">
+                <h4>Choose your color:</h4>
+                <div class="random-colors">
+                  <button type="button" class="random-color-btn active" data-color="random">
+                    <span class="ai-color-icon random"></span>
+                  </button>
+                  <button type="button" class="random-color-btn" data-color="white">
+                    <span class="ai-color-icon white"></span>
+                  </button>
+                  <button type="button" class="random-color-btn" data-color="black">
+                    <span class="ai-color-icon black"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button type="button" id="create-open-game" class="random-btn primary">CREATE GAME</button>
+            <div id="random-waiting" class="random-waiting" style="display:none;">
+              <div class="random-waiting-title">Thanks!</div>
+              <div class="random-waiting-sub">Waiting for Opponent...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ai-modal" class="ai-modal chess-modal" style="display: none;">
+      <div class="ai-modal-card chess-modal-inner">
+        <button class="ai-modal-close" type="button" id="close-ai-modal">×</button>
+        <h2>PLAY VS. COMPUTER</h2>
+        <div class="ai-modal-section">
+          <h3>Level</h3>
+          <div class="ai-levels" role="group" aria-label="Level">
+            <button type="button" class="ai-level-btn active" data-level="1">1</button>
+            <button type="button" class="ai-level-btn" data-level="2">2</button>
+            <button type="button" class="ai-level-btn" data-level="3">3</button>
+            <button type="button" class="ai-level-btn" data-level="4">4</button>
+            <button type="button" class="ai-level-btn" data-level="5">5</button>
+            <button type="button" class="ai-level-btn" data-level="6">6</button>
+            <button type="button" class="ai-level-btn" data-level="7">7</button>
+            <button type="button" class="ai-level-btn" data-level="8">8</button>
+          </div>
+        </div>
+        <div class="ai-modal-section">
+          <h3>Choose your color:</h3>
+          <div class="ai-colors" role="group" aria-label="Color">
+            <button type="button" class="ai-color-btn active" data-color="random">
+              <span class="ai-color-icon random"></span>
+            </button>
+            <button type="button" class="ai-color-btn" data-color="white">
+              <span class="ai-color-icon white"></span>
+            </button>
+            <button type="button" class="ai-color-btn" data-color="black">
+              <span class="ai-color-icon black"></span>
+            </button>
+          </div>
+        </div>
+        <button type="button" id="start-ai-game" class="ai-start-btn">START</button>
+      </div>
+    </div>
+
+    <div id="practice-modal" class="ai-modal chess-modal" style="display: none;"></div>
+    <script src="assets/practice-setup.js"></script>
+    <script>
+      (function () {
+        const openBtn = document.getElementById('open-practice-modal');
+        const practice = window.PracticeSetup.mount(document.getElementById('practice-modal'));
+        openBtn.addEventListener('click', () => practice.open(true));
+      })();
+    </script>
+
+    <script>
+      (function () {
+        const AI_SETTINGS_KEY = 'cmg_chess_ai_settings_v1';
+        const openBtn = document.getElementById('open-ai-modal');
+        const modal = document.getElementById('ai-modal');
+        const closeBtn = document.getElementById('close-ai-modal');
+        const startBtn = document.getElementById('start-ai-game');
+        const levelButtons = Array.from(document.querySelectorAll('#ai-modal .ai-level-btn'));
+        const colorButtons = Array.from(document.querySelectorAll('#ai-modal .ai-color-btn'));
+
+        let selectedLevel = '1';
+        let selectedColor = 'random';
+
+        function readAiSettings() {
+          try {
+            const raw = localStorage.getItem(AI_SETTINGS_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            return parsed && typeof parsed === 'object' ? parsed : null;
+          } catch {
+            return null;
+          }
+        }
+
+        function writeAiSettings() {
+          try {
+            localStorage.setItem(
+              AI_SETTINGS_KEY,
+              JSON.stringify({
+                level: selectedLevel,
+                color: selectedColor,
+              })
+            );
+          } catch (_) {}
+        }
+
+        function openModal() {
+          modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+          modal.style.display = 'none';
+        }
+
+        function selectLevel(level) {
+          selectedLevel = level;
+          levelButtons.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.level === level);
+          });
+          writeAiSettings();
+        }
+
+        function selectColor(color) {
+          selectedColor = color;
+          colorButtons.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.color === color);
+          });
+          writeAiSettings();
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (event) => {
+          if (event.target === modal) closeModal();
+        });
+
+        levelButtons.forEach(btn => {
+          btn.addEventListener('click', () => selectLevel(btn.dataset.level));
+        });
+
+        colorButtons.forEach(btn => {
+          btn.addEventListener('click', () => selectColor(btn.dataset.color));
+        });
+
+        startBtn.addEventListener('click', () => {
+          window.location.href = `playai.html?level=${selectedLevel}&color=${selectedColor}`;
+        });
+
+        const saved = readAiSettings();
+        if (saved) {
+          if (levelButtons.some((btn) => btn.dataset.level === String(saved.level))) {
+            selectedLevel = String(saved.level);
+          }
+          if (['random', 'white', 'black'].includes(saved.color)) {
+            selectedColor = saved.color;
+          }
+        }
+        selectLevel(selectedLevel);
+        selectColor(selectedColor);
+      })();
+    </script>
+
+    <script>
+      (function () {
+        const RANDOM_SETTINGS_KEY = 'cmg_chess_random_settings_v1';
+        // Landing-page random lobby flow:
+        // 1) subscribe to open games + stats
+        // 2) create/join a lobby entry
+        // 3) server sends "matched", then redirect to playrandom.html
+        const openBtn = document.getElementById('open-random-modal');
+        const modal = document.getElementById('random-modal');
+        const closeBtn = document.getElementById('close-random-modal');
+        const listEl = document.getElementById('random-game-list');
+        const joinBtn = document.getElementById('join-open-game');
+        const joinStatus = document.getElementById('random-join-status');
+        const createBtn = document.getElementById('create-open-game');
+        const waitingEl = document.getElementById('random-waiting');
+        const minutesInput = document.getElementById('random-minutes');
+        const incrementInput = document.getElementById('random-increment');
+        const minutesValue = document.getElementById('random-minutes-value');
+        const incrementValue = document.getElementById('random-increment-value');
+        const levelButtons = Array.from(document.querySelectorAll('.random-level-btn'));
+        const colorButtons = Array.from(document.querySelectorAll('.random-color-btn'));
+        const onlinePlayersEl = document.querySelector('.online_players');
+        const activeGamesEl = document.querySelector('.now_playing');
+
+        let ws;
+        let selectedGameId = null;
+        let openGameId = null;
+        let selectedLevel = 'beginner';
+        let selectedColor = 'random';
+        let joinInFlight = false;
+        let lobbyConnected = false;
+
+        function readRandomSettings() {
+          try {
+            const raw = localStorage.getItem(RANDOM_SETTINGS_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            return parsed && typeof parsed === 'object' ? parsed : null;
+          } catch {
+            return null;
+          }
+        }
+
+        function writeRandomSettings() {
+          try {
+            localStorage.setItem(
+              RANDOM_SETTINGS_KEY,
+              JSON.stringify({
+                minutes: Number(minutesInput?.value || 5),
+                increment: Number(incrementInput?.value || 8),
+                level: selectedLevel,
+                color: selectedColor,
+              })
+            );
+          } catch (_) {}
+        }
+
+        function setLobbyAvailability(connected) {
+          lobbyConnected = connected;
+          if (joinBtn) joinBtn.disabled = !connected || !selectedGameId;
+          if (createBtn) createBtn.disabled = !connected || openGameId !== null;
+          if (!connected) {
+            selectedGameId = null;
+            joinInFlight = false;
+            if (listEl) {
+              listEl.innerHTML = '<div class="random-empty">Lobby unavailable. Reconnecting...</div>';
+            }
+            if (joinStatus) {
+              joinStatus.textContent = 'Connection lost. Retrying...';
+            }
+          } else if (joinStatus && joinStatus.textContent === 'Connection lost. Retrying...') {
+            joinStatus.textContent = '';
+          }
+        }
+
+        let lobbyReconnectAttempts = 0;
+
+        function connectLobby() {
+          const wsUrl = window.ChessRuntime.websocketUrl('/ws');
+          // createSocket picks WebSocket or HTTP long-polling; stale cached config.js falls back to WebSocket.
+          ws = window.ChessRuntime.createSocket ? window.ChessRuntime.createSocket('/ws') : new WebSocket(wsUrl);
+          ws.addEventListener('open', () => {
+            lobbyReconnectAttempts = 0;
+            setLobbyAvailability(true);
+            ws.send(JSON.stringify({ type: 'lobby_hello' }));
+          });
+          ws.addEventListener('message', (event) => {
+            let msg;
+            try {
+              msg = JSON.parse(event.data);
+            } catch {
+              return;
+            }
+            if (msg.type === 'open_games') {
+              renderOpenGames(msg.games || []);
+            }
+            if (msg.type === 'stats') {
+              // Header counters on main page.
+              if (onlinePlayersEl) onlinePlayersEl.textContent = String(msg.players ?? 0);
+              if (activeGamesEl) activeGamesEl.textContent = String(msg.activeGames ?? 0);
+            }
+            if (msg.type === 'open_created') {
+              openGameId = msg.gameId;
+              waitingEl.style.display = 'block';
+              createBtn.disabled = true;
+              joinStatus.textContent = '';
+            }
+            if (msg.type === 'open_cancelled') {
+              openGameId = null;
+              waitingEl.style.display = 'none';
+              createBtn.disabled = !lobbyConnected;
+            }
+            if (msg.type === 'matched') {
+              joinInFlight = false;
+              if (msg.reconnectToken) {
+                // playrandom.html uses this token to resume the exact game slot.
+                sessionStorage.setItem('chess_reconnect_token', msg.reconnectToken);
+              }
+              window.location.href = 'playrandom.html';
+            }
+            if (msg.type === 'error') {
+              joinInFlight = false;
+              joinStatus.textContent = msg.message || 'Unable to join.';
+            }
+          });
+          ws.addEventListener('error', () => {
+            setLobbyAvailability(false);
+          });
+          ws.addEventListener('close', () => {
+            setLobbyAvailability(false);
+            // Falls back to a fixed delay if a stale cached config.js predates reconnectDelay.
+            setTimeout(
+              connectLobby,
+              window.ChessRuntime.reconnectDelay
+                ? window.ChessRuntime.reconnectDelay(lobbyReconnectAttempts++, 30000)
+                : 1000
+            );
+          });
+        }
+
+        function openModal() {
+          modal.style.display = 'flex';
+          joinInFlight = false;
+          joinStatus.textContent = '';
+        }
+
+        function closeModal() {
+          modal.style.display = 'none';
+          joinInFlight = false;
+          // Product behavior: closing while hosting should remove that open game.
+          if (openGameId && ws && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ type: 'cancel_open', gameId: openGameId }));
+            openGameId = null;
+          }
+          waitingEl.style.display = 'none';
+          createBtn.disabled = false;
+        }
+
+        function renderOpenGames(games) {
+          listEl.innerHTML = '';
+          if (!games.length) {
+            selectedGameId = null;
+            joinInFlight = false;
+            listEl.innerHTML = '<div class="random-empty">No open games yet.</div>';
+            if (joinBtn) joinBtn.disabled = true;
+            return;
+          }
+          if (selectedGameId && !games.some((g) => g.id === selectedGameId)) {
+            selectedGameId = null;
+            joinInFlight = false;
+          }
+          games.forEach((game) => {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'random-row';
+            if (game.id === selectedGameId) row.classList.add('active');
+            row.innerHTML = `
+              <span class="random-cell random-cell-level ${formatLevel(game.level).toLowerCase()}">${formatLevel(game.level)}</span>
+              <span class="random-cell random-cell-speed">${formatSpeed(game.minutes, game.increment)}</span>
+              <span class="random-cell">${game.minutes}+${game.increment}</span>
+              <span class="random-cell color-cell ${formatColor(game.color)}">${formatColor(game.color)}</span>
+            `;
+            row.addEventListener('click', () => {
+              if (!lobbyConnected) return;
+              selectedGameId = game.id;
+              joinStatus.textContent = '';
+              Array.from(listEl.querySelectorAll('.random-row')).forEach((el) => {
+                el.classList.toggle('active', el === row);
+              });
+              if (joinBtn) joinBtn.disabled = false;
+              joinSelectedGame();
+            });
+            listEl.appendChild(row);
+          });
+        }
+
+        function joinSelectedGame() {
+          if (!selectedGameId || !ws || ws.readyState !== WebSocket.OPEN) return;
+          if (joinInFlight) return;
+          joinInFlight = true;
+          joinStatus.textContent = 'Joining...';
+          ws.send(JSON.stringify({ type: 'join_open', gameId: selectedGameId }));
+        }
+
+        function formatLevel(level) {
+          if (level === 'advanced') return 'Advanced';
+          if (level === 'medium') return 'Medium';
+          return 'Beginner';
+        }
+
+        function formatColor(color) {
+          if (color === 'white') return 'W';
+          if (color === 'black') return 'B';
+          return 'R';
+        }
+
+        function formatSpeed(minutes, increment) {
+          const totalSeconds = (Number(minutes) * 60) + (Number(increment) * 40);
+          if (totalSeconds < 180) return 'Lightning';
+          if (totalSeconds < 480) return 'Blitz';
+          return 'Normal';
+        }
+
+        function selectLevel(level) {
+          selectedLevel = level;
+          levelButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.level === level));
+          writeRandomSettings();
+        }
+
+        function selectColor(color) {
+          selectedColor = color;
+          colorButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.color === color));
+          writeRandomSettings();
+        }
+
+        if (minutesInput) {
+          minutesInput.addEventListener('input', () => {
+            minutesValue.textContent = minutesInput.value;
+            writeRandomSettings();
+          });
+        }
+
+        if (incrementInput) {
+          incrementInput.addEventListener('input', () => {
+            incrementValue.textContent = incrementInput.value;
+            writeRandomSettings();
+          });
+        }
+
+        levelButtons.forEach((btn) => btn.addEventListener('click', () => selectLevel(btn.dataset.level)));
+        colorButtons.forEach((btn) => btn.addEventListener('click', () => selectColor(btn.dataset.color)));
+
+        if (joinBtn) {
+          joinBtn.addEventListener('click', () => {
+            joinSelectedGame();
+          });
+        }
+
+        if (createBtn) {
+          createBtn.addEventListener('click', () => {
+            if (!ws || ws.readyState !== WebSocket.OPEN) return;
+            ws.send(JSON.stringify({
+              type: 'create_open',
+              minutes: Number(minutesInput.value),
+              increment: Number(incrementInput.value),
+              level: selectedLevel,
+              color: selectedColor,
+            }));
+          });
+        }
+
+        if (openBtn) openBtn.addEventListener('click', openModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('click', (event) => {
+            if (event.target === modal) closeModal();
+          });
+        }
+
+        const saved = readRandomSettings();
+        if (saved) {
+          const savedMinutes = Number(saved.minutes);
+          const savedIncrement = Number(saved.increment);
+          if (Number.isFinite(savedMinutes) && savedMinutes >= 1 && savedMinutes <= 30 && minutesInput) {
+            minutesInput.value = String(savedMinutes);
+          }
+          if (Number.isFinite(savedIncrement) && savedIncrement >= 0 && savedIncrement <= 10 && incrementInput) {
+            incrementInput.value = String(savedIncrement);
+          }
+          if (levelButtons.some((btn) => btn.dataset.level === saved.level)) {
+            selectedLevel = saved.level;
+          }
+          if (['random', 'white', 'black'].includes(saved.color)) {
+            selectedColor = saved.color;
+          }
+        }
+
+        if (minutesValue && minutesInput) minutesValue.textContent = minutesInput.value;
+        if (incrementValue && incrementInput) incrementValue.textContent = incrementInput.value;
+        selectLevel(selectedLevel);
+        selectColor(selectedColor);
+        connectLobby();
+        setLobbyAvailability(false);
+      })();
+    </script>
+  </body>
+</html>
