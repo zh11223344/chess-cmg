@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, height=device-height, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Play vs Computer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/chessground.css" />
+    <link rel="stylesheet" href="assets/multiplayer.css" />
+    <link rel="stylesheet" href="assets/embed.css" />
+    <script src="assets/config.js"></script>
+    <script src="assets/global.js"></script>
+    <script src="assets/sitelock.js"></script>
+  </head>
+  <body class="base is2d blue merida coords_1 highlight destination embed" data-mode="ai-rail">
+    <div class="match">
+      <div class="match-board">
+        <div class="cg-512">
+          <div id="play-vs-ai"></div>
+          <div id="resign-confirm-overlay" class="resign-confirm-overlay hidden">
+            <div class="resign-confirm-card">
+              <p>Are you sure you want to resign?</p>
+              <div class="resign-confirm-actions">
+                <button id="resign-confirm" class="resign-confirm-btn danger" type="button">Resign</button>
+                <button id="resign-cancel" class="resign-confirm-btn" type="button">Keep Playing</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="moves-panel rail">
+          <div class="rail-top" style="display: none;">
+            <div class="rail-top-bar">
+              <span id="opponent-time" class="rail-clock-time">--:--</span>
+              <span class="rail-label">Opponent</span>
+            </div>
+          </div>
+          <div id="opponent-captured" class="captured-row empty"></div>
+          <div id="status-banner" class="rail-status">
+            <span id="game-status" class="rail-status-text">Your move</span>
+          </div>
+          <div class="moves-controls rail-controls">
+            <button id="move-first" class="move-btn" type="button" title="Go to first move">|&lt;</button>
+            <button id="move-prev" class="move-btn" type="button" title="Previous move">&lt;</button>
+            <button id="move-next" class="move-btn" type="button" title="Next move">&gt;</button>
+            <button id="move-last" class="move-btn" type="button" title="Go to last move">&gt;|</button>
+          </div>
+          <div class="moves-header rail-header">Moves</div>
+          <div class="lichess_ground rail-moves">
+            <div class="replay">
+              <div id="moves-list" class="moves"></div>
+            </div>
+          </div>
+          <div id="analysis-panel" class="analysis-panel hidden">
+            <div class="analysis-panel-header">
+              <div class="analysis-header">Post-Game Analysis</div>
+              <button id="analysis-close" class="analysis-close-btn" type="button" aria-label="Close analysis">Close</button>
+            </div>
+            <div class="analysis-panel-body">
+              <div id="analysis-status" class="analysis-status"></div>
+              <div id="analysis-summary" class="analysis-summary"></div>
+              <div id="analysis-list" class="analysis-list"></div>
+            </div>
+          </div>
+          <div class="rail-actions">
+            <button id="analysis-open" class="rail-action-btn" type="button" style="display: none;">Analysis</button>
+            <button id="ai-takeback" class="rail-action-btn" type="button">Propose takeback</button>
+            <button id="ai-resign-offer" class="rail-action-btn" type="button">Resign</button>
+            <button id="ai-rematch" class="rail-action-btn" type="button" style="display: none;">Rematch</button>
+            <button id="back-to-chess-home" class="rail-action-btn" type="button">Back to Chess Home</button>
+          </div>
+          <div id="player-captured" class="captured-row empty"></div>
+          <div class="rail-bottom" style="display: none;">
+            <span id="player-time" class="rail-clock-time bottom">--:--</span>
+            <span id="turn-status" class="rail-turn">You</span>
+          </div>
+        </aside>
+      </div>
+      <div class="match-footer"></div>
+    </div>
+
+    <script src="assets/chessground.js"></script>
+    <script src="assets/captured-pieces.js"></script>
+    <script src="assets/postgame-analysis.js"></script>
+    <script src="assets/playai-app.js"></script>
+    <script src="assets/lib/garbochess.js"></script>
+    <script src="assets/playai-core.js"></script>
+    <script>
+      if (window.PlayAiCore) {
+        window.PlayAiCore.startFromUrl();
+      }
+    </script>
+  </body>
+</html>

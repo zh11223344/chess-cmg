@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, height=device-height, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Play a Friend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/chessground.css" />
+    <link rel="stylesheet" href="assets/multiplayer.css" />
+    <link rel="stylesheet" href="assets/embed.css" />
+    <script src="assets/config.js"></script>
+    <script src="assets/global.js"></script>
+    <script src="assets/sitelock.js"></script>
+  </head>
+  <body class="base is2d blue merida coords_1 highlight destination embed" data-mode="friend">
+    <div class="match">
+      <header class="match-header">
+        <div>
+          <a class="back-link" href="index.html">Back</a>
+          <h1>Play a Friend</h1>
+        </div>
+        <div class="match-meta">
+          <div class="meta-label">You</div>
+          <div id="player-id" class="meta-value">...</div>
+          <div class="meta-label">Status</div>
+          <div id="match-status" class="meta-value">Connecting...</div>
+        </div>
+      </header>
+
+      <div class="match-board">
+        <div class="cg-512">
+          <div id="board" class="cg-wrap"></div>
+          <div id="promotion-overlay" class="promotion-overlay hidden">
+            <div class="promotion-card">
+              <div class="promotion-actions">
+                <button class="promotion-btn" data-piece="q" type="button" aria-label="Promote to Queen"></button>
+                <button class="promotion-btn" data-piece="r" type="button" aria-label="Promote to Rook"></button>
+                <button class="promotion-btn" data-piece="b" type="button" aria-label="Promote to Bishop"></button>
+                <button class="promotion-btn" data-piece="n" type="button" aria-label="Promote to Knight"></button>
+              </div>
+            </div>
+          </div>
+          <div id="resign-confirm-overlay" class="resign-confirm-overlay hidden">
+            <div class="resign-confirm-card">
+              <p>Are you sure you want to resign?</p>
+              <div class="resign-confirm-actions">
+                <button id="resign-confirm" class="resign-confirm-btn danger" type="button">Resign</button>
+                <button id="resign-cancel" class="resign-confirm-btn" type="button">Keep Playing</button>
+              </div>
+            </div>
+          </div>
+          <div id="board-result-overlay" class="board-result-overlay hidden">
+            <span id="board-result-text" class="board-result-text"></span>
+          </div>
+        </div>
+        <aside class="moves-panel rail">
+          <div class="rail-top">
+            <div class="rail-top-bar">
+              <span id="opponent-time" class="rail-clock-time">05:00</span>
+              <span class="rail-label">Opponent</span>
+            </div>
+          </div>
+          <div id="opponent-captured" class="captured-row empty"></div>
+          <div id="status-banner" class="rail-status">
+            <span id="game-status" class="rail-status-text">Waiting for opponent...</span>
+          </div>
+          <div class="moves-controls rail-controls">
+            <button id="move-first" class="move-btn" type="button" title="Go to first move">|&lt;</button>
+            <button id="move-prev" class="move-btn" type="button" title="Previous move">&lt;</button>
+            <button id="move-next" class="move-btn" type="button" title="Next move">&gt;</button>
+            <button id="move-last" class="move-btn" type="button" title="Go to last move">&gt;|</button>
+          </div>
+          <div class="moves-header rail-header">Moves</div>
+          <div class="lichess_ground rail-moves">
+            <div class="replay">
+              <div id="moves-list" class="moves"></div>
+            </div>
+          </div>
+          <div id="analysis-panel" class="analysis-panel hidden">
+            <div class="analysis-panel-header">
+              <div class="analysis-header">Post-Game Analysis</div>
+              <button id="analysis-close" class="analysis-close-btn" type="button" aria-label="Close analysis">Close</button>
+            </div>
+            <div class="analysis-panel-body">
+              <div id="analysis-status" class="analysis-status"></div>
+              <div id="analysis-summary" class="analysis-summary"></div>
+              <div id="analysis-list" class="analysis-list"></div>
+            </div>
+          </div>
+          <div id="takeback-panel" class="takeback-panel hidden">
+            <span id="takeback-text" class="takeback-text"></span>
+            <button id="takeback-cancel" class="takeback-btn hidden" type="button" disabled>Cancel</button>
+            <button id="takeback-accept" class="takeback-btn hidden" type="button" disabled>Accept</button>
+            <button id="takeback-decline" class="takeback-btn hidden" type="button" disabled>Decline</button>
+          </div>
+          <div class="rail-actions">
+            <button id="analysis-open" class="rail-action-btn" type="button" style="display: none;">Analysis</button>
+            <button id="takeback-offer" class="rail-action-btn" type="button">Propose takeback</button>
+            <button id="resign-offer" class="rail-action-btn" type="button">Resign</button>
+            <button id="new-match" class="rail-action-btn" type="button">Rematch</button>
+            <button id="back-to-chess-home" class="rail-action-btn" type="button">Back to Chess Home</button>
+          </div>
+          <div id="player-captured" class="captured-row empty"></div>
+          <div class="rail-bottom">
+            <span id="player-time" class="rail-clock-time bottom">05:00</span>
+            <span id="turn-status" class="rail-turn">You</span>
+          </div>
+        </aside>
+      </div>
+      <div class="match-footer"></div>
+    </div>
+
+    <div id="friend-modal" class="friend-modal chess-modal">
+      <div class="friend-modal-card chess-modal-inner">
+        <button id="friend-modal-close" class="friend-modal-close" type="button" aria-label="Close">×</button>
+        <h2>PLAY A FRIEND</h2>
+        <div class="friend-modal-grid">
+          <div class="friend-modal-section">
+            <h3>JOIN A GAME</h3>
+            <p>If your friend gave you a game code, enter it here:</p>
+            <input id="join-code" class="friend-modal-input" type="text" placeholder="ENTER CODE" maxlength="6" />
+            <button id="join-private" class="friend-modal-btn" type="button">JOIN GAME</button>
+          </div>
+          <div class="friend-modal-divider">or</div>
+          <div class="friend-modal-section">
+            <h3>CREATE A NEW GAME</h3>
+            <div class="friend-create-fields">
+              <div class="friend-create-field">
+                <label for="friend-minutes">Minutes per side: <span id="friend-minutes-value">60</span></label>
+                <input id="friend-minutes" type="range" min="1" max="150" value="60" />
+              </div>
+              <div class="friend-create-field">
+                <label for="friend-increment">Increment in seconds: <span id="friend-increment-value">8</span></label>
+                <input id="friend-increment" type="range" min="0" max="180" value="8" />
+              </div>
+              <div class="friend-create-field">
+                <h4>Choose your color:</h4>
+                <div class="random-colors">
+                  <button type="button" class="random-color-btn friend-color-btn active" data-color="random">
+                    <span class="ai-color-icon random"></span>
+                  </button>
+                  <button type="button" class="random-color-btn friend-color-btn" data-color="white">
+                    <span class="ai-color-icon white"></span>
+                  </button>
+                  <button type="button" class="random-color-btn friend-color-btn" data-color="black">
+                    <span class="ai-color-icon black"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button id="create-private" class="friend-modal-btn primary" type="button">CREATE GAME</button>
+            <div id="private-code-wrap" class="friend-modal-code hidden">
+              <div class="friend-modal-code-box">
+                <span id="private-code">----</span>
+                <button id="copy-code" class="friend-modal-copy" type="button">COPY</button>
+              </div>
+              <p class="friend-modal-note">Sit tight... the game will start when your friend joins.</p>
+            </div>
+          </div>
+        </div>
+        <div id="friend-modal-status" class="friend-modal-status"></div>
+        <div class="friend-modal-actions">
+          <button id="cancel-private" class="friend-modal-cancel" type="button">Cancel this Game</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/chessground.js"></script>
+    <script src="assets/captured-pieces.js"></script>
+    <script src="assets/postgame-analysis.js"></script>
+    <script src="assets/multiplayer.js"></script>
+  </body>
+</html>

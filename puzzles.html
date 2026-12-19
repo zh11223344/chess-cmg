@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, height=device-height, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Chess Puzzles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/chessground.css" />
+    <link rel="stylesheet" href="assets/multiplayer.css" />
+    <link rel="stylesheet" href="assets/embed.css" />
+    <link rel="stylesheet" href="assets/puzzle.css" />
+    <link rel="stylesheet" href="assets/puzzles.css" />
+    <script src="assets/config.js"></script>
+    <script src="assets/global.js"></script>
+    <script src="assets/sitelock.js"></script>
+  </head>
+  <body class="base is2d blue merida coords_1 highlight destination embed" data-mode="ai-rail">
+    <div class="match">
+      <div class="match-board">
+        <div class="cg-512">
+          <div id="puzzle-board"></div>
+        </div>
+        <aside class="moves-panel rail puzzle-rail">
+          <div id="status-banner" class="rail-status">
+            <span id="puzzle-status" class="rail-status-text">Loading puzzle...</span>
+          </div>
+          <div class="rank-card">
+            <div class="rank-main">
+              <span id="rank-icon" class="rank-icon" aria-hidden="true"></span>
+              <div class="rank-text">
+                <div id="rank-name" class="rank-name"></div>
+                <div id="rank-rating" class="rank-rating"></div>
+              </div>
+            </div>
+            <div class="rank-bar" role="progressbar" aria-label="Progress to next rank">
+              <div id="rank-bar-fill" class="rank-bar-fill"></div>
+            </div>
+            <div id="rank-next" class="rank-next"></div>
+          </div>
+          <div class="session-card">
+            <div class="session-stat"><span id="stat-solved" class="session-num">0</span><span class="session-label">Solved</span></div>
+            <div class="session-stat"><span id="stat-run" class="session-num">0</span><span class="session-label">First-try run</span></div>
+            <div class="session-stat"><span id="stat-best" class="session-num">0</span><span class="session-label">Best run</span></div>
+          </div>
+          <div id="puzzle-theme" class="puzzle-theme hidden"></div>
+          <div class="rail-actions">
+            <button id="puzzle-next-btn" class="rail-action-btn puzzle-next-btn hidden" type="button">Next puzzle</button>
+            <button id="puzzle-hint" class="rail-action-btn" type="button">Hint</button>
+            <button id="puzzle-solution" class="rail-action-btn" type="button">Show solution</button>
+            <button id="back-to-chess-home" class="rail-action-btn" type="button">Back to Chess Home</button>
+          </div>
+        </aside>
+      </div>
+      <div class="match-footer"></div>
+    </div>
+
+    <script src="assets/chessground.js"></script>
+    <script src="assets/puzzles-app.js"></script>
+  </body>
+</html>
